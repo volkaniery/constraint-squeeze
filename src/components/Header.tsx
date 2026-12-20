@@ -30,7 +30,7 @@ export function Header({
           <FunnelMarkIcon className="w-5 h-5" />
         </span>
         <span className="text-sm sm:text-base tracking-wider text-[var(--text-primary)] truncate">
-          CONSTRAINT SQUEEZE
+          PINCH
         </span>
         <span className="px-1.5 py-0.5 text-[11px] tabular-nums border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--cat-accent)] shrink-0">
           {tag}

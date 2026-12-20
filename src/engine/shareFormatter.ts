@@ -80,7 +80,7 @@ export function buildWhatsAppShareText(params: {
   }
 
   return [
-    `*CONSTRAINT SQUEEZE* ${tag}`,
+    `*PINCH* ${tag}`,
     `${puzzle.dateKey} \u00B7 ${puzzle.domainTitle} \u00B7 ${statusLabel}`,
     '',
     squares.join(' '),

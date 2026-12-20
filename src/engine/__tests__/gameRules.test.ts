@@ -118,7 +118,7 @@ describe('Game Rules, Diagnostics, Self-Trap & Share Formatter', () => {
       },
     });
 
-    expect(share).toContain('*CONSTRAINT SQUEEZE* #001');
+    expect(share).toContain('*PINCH* #001');
     const codeBlockMatch = share.match(/```\n([\s\S]+?)\n```/);
     expect(codeBlockMatch).not.toBeNull();
     for (const line of codeBlockMatch![1].split('\n')) {

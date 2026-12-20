@@ -32,7 +32,7 @@ export function EntryScreen({
           </div>
 
           <h1 className="text-2xl sm:text-3xl tracking-wider text-[var(--text-primary)] leading-tight break-words">
-            CONSTRAINT SQUEEZE
+            PINCH
           </h1>
 
           <div className="mt-1 inline-flex items-center gap-1.5 px-2.5 py-1 border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-xs tracking-widest text-[var(--cat-accent)]">
