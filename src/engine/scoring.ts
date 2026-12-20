@@ -1,12 +1,10 @@
 import type { RoundRecord } from '../types/game';
-import { STRIKE_PENALTY } from './constants';
 
 export function computeTotalScore(
   roundRecords: RoundRecord[],
-  strikesUsed: number,
+  _strikesUsed = 0,
 ): number {
-  const earned = roundRecords.reduce((sum, r) => sum + r.pointsAwarded, 0);
-  return Math.max(0, earned - strikesUsed * STRIKE_PENALTY);
+  return roundRecords.reduce((sum, r) => sum + r.pointsAwarded, 0);
 }
 
 export function countCleanRounds(roundRecords: RoundRecord[]): number {

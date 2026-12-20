@@ -430,7 +430,7 @@ export function useGameState(timerPausedExternally = false) {
 
       // Strike survived -> reset 45s timer for retry
       soundEngine.playStrike();
-      triggerJuice('strike', '-50 PTS');
+      triggerJuice('strike', 'STRIKE');
       const nextDeadline = Date.now() + ROUND_DURATION_MS;
       lastWarnSecRef.current = null;
       timeoutHandledForDeadlineRef.current = null;

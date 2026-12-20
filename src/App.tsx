@@ -67,11 +67,33 @@ export function App() {
 
           {isPlayPhase && (
             <main className="flex-1 flex flex-col gap-3 pb-8">
-              {/* Prominent Round Number Above Main Card */}
+              {/* Prominent Round Number, Centered Strikes X's & Domain Above Main Card */}
               <div className="flex items-center justify-between gap-2 pt-1 flex-wrap">
                 <h1 className="m-0 text-lg sm:text-xl tracking-wider text-[var(--text-primary)] tabular-nums">
                   ROUND {game.currentRoundIndex + 1} / {TOTAL_ROUNDS}
                 </h1>
+
+                <div
+                  className="flex items-center gap-1.5"
+                  aria-label={`${game.strikesUsed} of ${MAX_MISTAKES} strikes`}
+                >
+                  {Array.from({ length: MAX_MISTAKES }).map((_, i) => {
+                    const struck = i < game.strikesUsed;
+                    return (
+                      <span
+                        key={i}
+                        className={`w-6 h-6 border-2 flex items-center justify-center rounded-[2px] ${
+                          struck
+                            ? 'border-[var(--state-wrong)] bg-[var(--state-wrong-tint)] text-[var(--state-wrong)]'
+                            : 'border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-muted)]/40'
+                        }`}
+                      >
+                        <CrossIcon className="w-3.5 h-3.5" />
+                      </span>
+                    );
+                  })}
+                </div>
+
                 <div className="inline-flex items-center gap-1.5 px-2 py-0.5 border border-[var(--border-strong)] bg-[var(--bg-elevated)] text-xs tracking-widest text-[var(--cat-accent)]">
                   <DomainPixelIcon
                     domain={game.puzzle.domain}
@@ -124,36 +146,7 @@ export function App() {
                   </button>
                 )}
 
-                <div className="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-[var(--border-pixel)]">
-                  <div className="min-w-0 flex-1">
-                    <RoundHistoryStrip roundRecords={game.roundRecords} />
-                  </div>
-                  <div
-                    className="flex items-center gap-1.5 shrink-0 ml-auto"
-                    aria-label={`${game.strikesUsed} of ${MAX_MISTAKES} strikes`}
-                  >
-                    <span className="text-[10px] tracking-wider text-[var(--text-muted)]">
-                      STRIKES
-                    </span>
-                    <div className="flex items-center gap-1">
-                      {Array.from({ length: MAX_MISTAKES }).map((_, i) => {
-                        const struck = i < game.strikesUsed;
-                        return (
-                          <span
-                            key={i}
-                            className={`w-5 h-5 border flex items-center justify-center rounded-[1px] ${
-                              struck
-                                ? 'border-[var(--state-wrong)] bg-[var(--state-wrong-tint)] text-[var(--state-wrong)]'
-                                : 'border-[var(--border-pixel)] bg-[var(--bg-panel-solid)] text-[var(--text-muted)]/35'
-                            }`}
-                          >
-                            <CrossIcon className="w-3 h-3" />
-                          </span>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
+                <RoundHistoryStrip roundRecords={game.roundRecords} />
               </section>
             </main>
           )}

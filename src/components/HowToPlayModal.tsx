@@ -80,7 +80,7 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
               4
             </span>
             <span>
-              Earn <strong className="text-[var(--text-primary)]">100 / 150 / 200 / 250 / 300 PTS</strong> per round. You get <strong className="text-[var(--text-primary)]">2 strikes</strong> (-50 PTS each); a 3rd mistake ends the run.
+              Earn <strong className="text-[var(--text-primary)]">100 / 150 / 200 / 250 / 300 PTS</strong> per round. You get <strong className="text-[var(--text-primary)]">2 strikes</strong>; a 3rd mistake ends the run and keeps your earned points.
             </span>
           </li>
         </ol>

@@ -13,7 +13,7 @@ import { computeTotalScore, countCleanRounds } from '../scoring';
 import { buildWhatsAppShareText } from '../shareFormatter';
 
 describe('Game Rules, Diagnostics, Self-Trap & Share Formatter', () => {
-  it('computes escalating score with cumulative strike penalty and 0 floor', () => {
+  it('computes escalating score without deducting points on strikes', () => {
     const cleanRun: RoundRecord[] = [100, 150, 200, 250, 300].map((pts, i) => ({
       roundIndex: i,
       constraintId: `c${i}`,
@@ -26,15 +26,15 @@ describe('Game Rules, Diagnostics, Self-Trap & Share Formatter', () => {
       attempts: [],
     }));
     expect(computeTotalScore(cleanRun, 0)).toBe(1000);
-    expect(computeTotalScore(cleanRun, 1)).toBe(950);
-    expect(computeTotalScore(cleanRun, 2)).toBe(900);
+    expect(computeTotalScore(cleanRun, 1)).toBe(1000);
+    expect(computeTotalScore(cleanRun, 2)).toBe(1000);
     expect(countCleanRounds(cleanRun)).toBe(5);
 
     const earlyFail: RoundRecord[] = [
       { ...cleanRun[0], pointsAwarded: 100 },
       { ...cleanRun[1], pointsAwarded: 0, status: 'failed' },
     ];
-    expect(computeTotalScore(earlyFail, 3)).toBe(0); // 100 - 150 -> floored at 0
+    expect(computeTotalScore(earlyFail, 3)).toBe(100);
   });
 
   it('produces accurate rule-by-rule PASS/FAIL diagnostics', () => {
