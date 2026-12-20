@@ -21,7 +21,9 @@ export function App() {
   const game = useGameState(helpOpen);
 
   const isPlayPhase =
-    game.phase === 'playing' || game.phase === 'round_clear';
+    game.phase === 'playing' ||
+    game.phase === 'round_clear' ||
+    game.phase === 'ending';
   const isFinalRound = game.currentRoundIndex === TOTAL_ROUNDS - 1;
 
   return (
@@ -56,17 +58,22 @@ export function App() {
           )}
 
           {game.phase === 'entry' && (
-            <EntryScreen
-              editionNumber={game.puzzle.editionNumber}
-              dateKey={game.puzzle.dateKey}
-              domain={game.puzzle.domain}
-              domainTitle={game.puzzle.domainTitle}
-              onPlay={game.startDailyPlay}
-            />
+            <div key="screen-entry" className="flex-1 flex flex-col animate-screen-enter">
+              <EntryScreen
+                editionNumber={game.puzzle.editionNumber}
+                dateKey={game.puzzle.dateKey}
+                domain={game.puzzle.domain}
+                domainTitle={game.puzzle.domainTitle}
+                onPlay={game.startDailyPlay}
+              />
+            </div>
           )}
 
           {isPlayPhase && (
-            <main className="flex-1 flex flex-col gap-3 pb-8">
+            <main
+              key="screen-play"
+              className="flex-1 flex flex-col gap-3 pb-8 animate-screen-enter"
+            >
               {/* Prominent Round Number, Centered Strikes X's & Domain Above Main Card */}
               <div className="flex items-center justify-between gap-2 pt-1 flex-wrap">
                 <h1 className="m-0 text-lg sm:text-xl tracking-wider text-[var(--text-primary)] tabular-nums">
@@ -81,14 +88,14 @@ export function App() {
                     const struck = i < game.strikesUsed;
                     return (
                       <span
-                        key={i}
-                        className={`w-6 h-6 border-2 flex items-center justify-center rounded-[2px] ${
+                        key={`${i}-${struck ? 'on' : 'off'}`}
+                        className={`w-7 h-7 border-2 flex items-center justify-center rounded-[2px] ${
                           struck
-                            ? 'border-[var(--state-wrong)] bg-[var(--state-wrong-tint)] text-[var(--state-wrong)]'
+                            ? 'border-[var(--state-wrong)] bg-[var(--state-wrong-tint)] text-[var(--state-wrong)] animate-strike-pop'
                             : 'border-[var(--border-strong)] bg-[var(--bg-elevated)] text-[var(--text-muted)]/40'
                         }`}
                       >
-                        <CrossIcon className="w-3.5 h-3.5" />
+                        <CrossIcon className="w-4 h-4" />
                       </span>
                     );
                   })}
@@ -106,7 +113,11 @@ export function App() {
               {/* Color-Shifting Timer Bar (No Numeric Countdown) */}
               <TimerBar
                 remainingMs={game.remainingMs}
-                paused={game.phase === 'round_clear' || helpOpen}
+                paused={
+                  game.phase === 'round_clear' ||
+                  game.phase === 'ending' ||
+                  helpOpen
+                }
               />
 
               {/* Main Funnel & Input Card */}
@@ -126,7 +137,7 @@ export function App() {
                   phase={game.phase === 'round_clear' ? 'round_clear' : 'playing'}
                 />
 
-                {game.phase === 'playing' ? (
+                {game.phase === 'playing' && (
                   <AnswerInput
                     domain={game.puzzle.domain}
                     roundKey={`${game.puzzle.seedKey}:${game.currentRoundIndex}`}
@@ -136,14 +147,24 @@ export function App() {
                     onConfirm={game.submitGuess}
                     onStagedChange={game.setStagedItem}
                   />
-                ) : (
+                )}
+
+                {game.phase === 'round_clear' && (
                   <button
                     type="button"
                     onClick={game.advanceToNextRound}
-                    className="pixel-btn pixel-btn-success w-full py-3 text-sm tracking-widest"
+                    className="pixel-btn pixel-btn-success w-full py-3 text-sm tracking-widest animate-funnel-enter"
                   >
                     {isFinalRound ? 'VIEW RESULTS' : 'NEXT ROUND'}
                   </button>
+                )}
+
+                {game.phase === 'ending' && (
+                  <div className="w-full py-2.5 text-center text-xs sm:text-sm tracking-widest border-2 border-[var(--state-wrong)] bg-[var(--state-wrong-tint)] text-[var(--state-wrong)] animate-funnel-enter">
+                    {game.endReason === 'SELF_TRAPPED'
+                      ? 'SELF-TRAPPED — LOADING SUMMARY...'
+                      : 'OUT OF STRIKES — LOADING SUMMARY...'}
+                  </div>
                 )}
 
                 <RoundHistoryStrip roundRecords={game.roundRecords} />
@@ -152,15 +173,17 @@ export function App() {
           )}
 
           {game.phase === 'summary' && (
-            <SummaryScreen
-              puzzle={game.puzzle}
-              roundRecords={game.roundRecords}
-              strikesUsed={game.strikesUsed}
-              usedItemIds={game.usedItemIds}
-              endReason={game.endReason}
-              selfTrappedBy={game.selfTrappedBy}
-              lifetimeStats={game.lifetimeStats}
-            />
+            <div key="screen-summary" className="flex-1 flex flex-col animate-screen-enter">
+              <SummaryScreen
+                puzzle={game.puzzle}
+                roundRecords={game.roundRecords}
+                strikesUsed={game.strikesUsed}
+                usedItemIds={game.usedItemIds}
+                endReason={game.endReason}
+                selfTrappedBy={game.selfTrappedBy}
+                lifetimeStats={game.lifetimeStats}
+              />
+            </div>
           )}
 
           {import.meta.env.DEV && (

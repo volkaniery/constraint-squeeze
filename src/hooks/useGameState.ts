@@ -144,6 +144,7 @@ export function useGameState(timerPausedExternally = false) {
   const lastWarnSecRef = useRef<number | null>(null);
   const juiceIdRef = useRef<number>(1);
   const timeoutHandledForDeadlineRef = useRef<number | null>(null);
+  const endTransitionTimerRef = useRef<number | null>(null);
 
   const setStagedItem = useCallback((item: DomainItem | null) => {
     stagedItemRef.current = item;
@@ -166,7 +167,9 @@ export function useGameState(timerPausedExternally = false) {
 
   // Apply dynamic pixel theme palette
   const activeThemeId: SceneThemeId =
-    phase === 'playing' || phase === 'round_clear' ? puzzle.domain : 'default';
+    phase === 'playing' || phase === 'round_clear' || phase === 'ending'
+      ? puzzle.domain
+      : 'default';
 
   useEffect(() => {
     applyDomainTheme(activeThemeId);
@@ -207,6 +210,7 @@ export function useGameState(timerPausedExternally = false) {
       nextDiagnostic: AttemptDiagnostic | null;
       trappedBy: BurnedSurvivorRef[];
       roundIndex: number;
+      delayMs?: number;
     }) => {
       const {
         reason,
@@ -217,6 +221,7 @@ export function useGameState(timerPausedExternally = false) {
         nextDiagnostic,
         trappedBy,
         roundIndex,
+        delayMs = 0,
       } = params;
 
       const finalScore = computeTotalScore(nextRecords, nextStrikes);
@@ -225,7 +230,21 @@ export function useGameState(timerPausedExternally = false) {
       setEndReason(reason);
       setSelfTrappedBy(trappedBy);
       setRoundDeadlineMs(null);
-      setPhase('summary');
+
+      if (endTransitionTimerRef.current !== null) {
+        window.clearTimeout(endTransitionTimerRef.current);
+        endTransitionTimerRef.current = null;
+      }
+
+      if (delayMs > 0) {
+        setPhase('ending');
+        endTransitionTimerRef.current = window.setTimeout(() => {
+          endTransitionTimerRef.current = null;
+          setPhase('summary');
+        }, delayMs);
+      } else {
+        setPhase('summary');
+      }
 
       if (puzzle.mode === 'daily') {
         const updatedStats = recordDailyCompletion(
@@ -424,6 +443,7 @@ export function useGameState(timerPausedExternally = false) {
           nextDiagnostic: diagnostic,
           trappedBy: [],
           roundIndex: currentRoundIndex,
+          delayMs: 1150,
         });
         return;
       }
@@ -517,6 +537,7 @@ export function useGameState(timerPausedExternally = false) {
         nextDiagnostic: timeoutDiag,
         trappedBy: [],
         roundIndex: currentRoundIndex,
+        delayMs: 1150,
       });
       return;
     }
@@ -600,6 +621,7 @@ export function useGameState(timerPausedExternally = false) {
         nextDiagnostic: null,
         trappedBy: trap.burnedBy,
         roundIndex: nextIdx,
+        delayMs: 1150,
       });
       return;
     }
@@ -655,6 +677,10 @@ export function useGameState(timerPausedExternally = false) {
   }, []);
 
   const resetDailyForDev = useCallback(() => {
+    if (endTransitionTimerRef.current !== null) {
+      window.clearTimeout(endTransitionTimerRef.current);
+      endTransitionTimerRef.current = null;
+    }
     clearPersistedDailyRun(pinnedDateKey);
     const freshDaily = generateDailyPuzzle(pinnedDateKey);
     lastWarnSecRef.current = null;

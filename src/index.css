@@ -235,6 +235,31 @@ body {
   animation: shard-fall 580ms steps(7) forwards;
 }
 
+@keyframes screen-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-screen-enter {
+  animation: screen-enter 220ms steps(4) both;
+}
+
+@keyframes strike-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.22); }
+  100% { transform: scale(1); }
+}
+
+.animate-strike-pop {
+  animation: strike-pop 220ms steps(3) both;
+}
+
 @keyframes vignette-flash {
   0% { opacity: 0.75; }
   100% { opacity: 0; }
@@ -248,6 +273,8 @@ body {
   .animate-pixel-shake,
   .animate-pixel-pop,
   .animate-funnel-enter,
+  .animate-screen-enter,
+  .animate-strike-pop,
   .animate-float-up,
   .animate-drop-down,
   .animate-particle-burst,

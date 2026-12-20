@@ -158,7 +158,7 @@ export interface RoundRecord {
 
 export type EndReason = 'CLEARED' | 'OUT_OF_STRIKES' | 'SELF_TRAPPED';
 
-export type GamePhase = 'entry' | 'playing' | 'round_clear' | 'summary';
+export type GamePhase = 'entry' | 'playing' | 'round_clear' | 'ending' | 'summary';
 
 export interface BurnedSurvivorRef {
   itemId: string;
