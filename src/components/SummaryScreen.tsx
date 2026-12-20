@@ -95,15 +95,6 @@ export function SummaryScreen({
     }
   };
 
-  const winRate =
-    lifetimeStats.gamesPlayed > 0
-      ? Math.round((lifetimeStats.gamesWon / lifetimeStats.gamesPlayed) * 100)
-      : 0;
-  const avgScore =
-    lifetimeStats.gamesPlayed > 0
-      ? Math.round(lifetimeStats.totalScoreSum / lifetimeStats.gamesPlayed)
-      : 0;
-
   let badgeText = 'CLEARED';
   let badgeCls =
     'border-[var(--state-correct)] bg-[var(--state-correct-tint)] text-[var(--state-correct)]';
@@ -185,38 +176,8 @@ export function SummaryScreen({
           )}
         </button>
 
-        {/* Persistent Lifetime Stats Strip (Daily) */}
-        <div className="grid grid-cols-5 gap-1.5 pt-2 border-t-2 border-[var(--border-pixel)] text-center tabular-nums">
-          <div className="p-1.5 bg-[var(--bg-panel-solid)] border border-[var(--border-pixel)]">
-            <div className="text-sm text-[var(--text-primary)]">
-              {lifetimeStats.gamesPlayed}
-            </div>
-            <div className="text-[10px] text-[var(--text-muted)]">PLAYED</div>
-          </div>
-          <div className="p-1.5 bg-[var(--bg-panel-solid)] border border-[var(--border-pixel)]">
-            <div className="text-sm text-[var(--text-primary)]">{winRate}%</div>
-            <div className="text-[10px] text-[var(--text-muted)]">WIN</div>
-          </div>
-          <div className="p-1.5 bg-[var(--bg-panel-solid)] border border-[var(--border-pixel)]">
-            <div className="text-sm text-[var(--cat-accent)]">
-              {lifetimeStats.currentStreak}
-            </div>
-            <div className="text-[10px] text-[var(--text-muted)]">STREAK</div>
-          </div>
-          <div className="p-1.5 bg-[var(--bg-panel-solid)] border border-[var(--border-pixel)]">
-            <div className="text-sm text-[var(--text-primary)]">
-              {lifetimeStats.bestStreak}
-            </div>
-            <div className="text-[10px] text-[var(--text-muted)]">BEST</div>
-          </div>
-          <div className="p-1.5 bg-[var(--bg-panel-solid)] border border-[var(--border-pixel)]">
-            <div className="text-sm text-[var(--text-primary)]">{avgScore}</div>
-            <div className="text-[10px] text-[var(--text-muted)]">AVG</div>
-          </div>
-        </div>
-
         {/* Next Daily Countdown */}
-        <div className="flex items-center justify-between text-xs text-[var(--text-muted)] pt-1">
+        <div className="flex items-center justify-between text-xs text-[var(--text-muted)] pt-1 border-t-2 border-[var(--border-pixel)]">
           <span>NEXT DAILY PUZZLE</span>
           <span className="tabular-nums text-[var(--text-secondary)]">
             {countdownText}
