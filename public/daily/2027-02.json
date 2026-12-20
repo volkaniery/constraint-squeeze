@@ -1,0 +1,534 @@
+{
+  "2027-02-01": {
+    "editionNumber": 46,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_ends_in_a",
+      "country_letters_ge_8",
+      "country_asia",
+      "country_island"
+    ],
+    "poolCounts": [
+      196,
+      73,
+      32,
+      8,
+      2
+    ],
+    "integrityToken": "52a428a0463d0943"
+  },
+  "2027-02-02": {
+    "editionNumber": 47,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_genre_scifi_action_fantasy",
+      "cinema_set_in_us",
+      "cinema_1990_to_2009",
+      "cinema_non_us_director"
+    ],
+    "poolCounts": [
+      211,
+      67,
+      29,
+      11,
+      5
+    ],
+    "integrityToken": "b9e1aac43d9b8aa5"
+  },
+  "2027-02-03": {
+    "editionNumber": 48,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_num_odd",
+      "element_starts_a_to_k",
+      "element_name_le_6",
+      "element_num_le_36"
+    ],
+    "poolCounts": [
+      118,
+      59,
+      27,
+      7,
+      3
+    ],
+    "integrityToken": "da68d150ba9688eb"
+  },
+  "2027-02-04": {
+    "editionNumber": 49,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_asia_europe",
+      "country_letters_le_6",
+      "country_starts_a_to_i",
+      "country_pop_under_15m"
+    ],
+    "poolCounts": [
+      196,
+      93,
+      31,
+      11,
+      5
+    ],
+    "integrityToken": "163284dd7727eebe"
+  },
+  "2027-02-05": {
+    "editionNumber": 50,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_runtime_over_135",
+      "cinema_genre_scifi_action_fantasy",
+      "cinema_2010_or_later",
+      "cinema_single_word"
+    ],
+    "poolCounts": [
+      211,
+      69,
+      32,
+      13,
+      4
+    ],
+    "integrityToken": "75d13bf034537082"
+  },
+  "2027-02-06": {
+    "editionNumber": 51,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_num_le_50",
+      "element_ends_in_ium",
+      "element_alkali_or_earth_or_post",
+      "element_name_ge_8"
+    ],
+    "poolCounts": [
+      118,
+      50,
+      25,
+      10,
+      5
+    ],
+    "integrityToken": "8c43928b4690e045"
+  },
+  "2027-02-07": {
+    "editionNumber": 52,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_lang_non_indo_euro",
+      "country_area_under_200k",
+      "country_ends_in_a",
+      "country_starts_a_to_i"
+    ],
+    "poolCounts": [
+      196,
+      103,
+      50,
+      15,
+      5
+    ],
+    "integrityToken": "36adb2135ff259eb"
+  },
+  "2027-02-08": {
+    "editionNumber": 53,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_genre_drama_war",
+      "cinema_starts_m_to_z",
+      "cinema_not_best_picture",
+      "cinema_2010_or_later"
+    ],
+    "poolCounts": [
+      211,
+      55,
+      29,
+      14,
+      4
+    ],
+    "integrityToken": "6c967ac39f11a7b3"
+  },
+  "2027-02-09": {
+    "editionNumber": 54,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_discovered_after_1900",
+      "element_num_even",
+      "element_transition_metal",
+      "element_starts_l_to_z"
+    ],
+    "poolCounts": [
+      118,
+      36,
+      15,
+      6,
+      2
+    ],
+    "integrityToken": "9ab5acc67c991de7"
+  },
+  "2027-02-10": {
+    "editionNumber": 55,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_pop_over_20m",
+      "country_letters_le_6",
+      "country_asia_europe",
+      "country_ends_in_a"
+    ],
+    "poolCounts": [
+      196,
+      63,
+      29,
+      15,
+      4
+    ],
+    "integrityToken": "10e0f687827f326a"
+  },
+  "2027-02-11": {
+    "editionNumber": 56,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_three_plus_words",
+      "cinema_runtime_under_125",
+      "cinema_genre_scifi_action_fantasy",
+      "cinema_non_us_director"
+    ],
+    "poolCounts": [
+      211,
+      81,
+      41,
+      13,
+      5
+    ],
+    "integrityToken": "a06d3d130d35a171"
+  },
+  "2027-02-12": {
+    "editionNumber": 57,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_num_le_36",
+      "element_starts_l_to_z",
+      "element_name_ge_8",
+      "element_num_even"
+    ],
+    "poolCounts": [
+      118,
+      36,
+      17,
+      9,
+      3
+    ],
+    "integrityToken": "b83776d99c9d4da5"
+  },
+  "2027-02-13": {
+    "editionNumber": 58,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_area_over_500k",
+      "country_starts_a_to_i",
+      "country_landlocked",
+      "country_pop_over_20m"
+    ],
+    "poolCounts": [
+      196,
+      50,
+      21,
+      6,
+      2
+    ],
+    "integrityToken": "c1ca8412f361d8cb"
+  },
+  "2027-02-14": {
+    "editionNumber": 59,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_franchise",
+      "cinema_runtime_over_135",
+      "cinema_2010_or_later",
+      "cinema_set_outside_us"
+    ],
+    "poolCounts": [
+      211,
+      75,
+      26,
+      7,
+      3
+    ],
+    "integrityToken": "c1a277045f875b12"
+  },
+  "2027-02-15": {
+    "editionNumber": 60,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_starts_a_to_k",
+      "element_num_odd",
+      "element_discovered_after_1900",
+      "element_lanthanide_or_actinide"
+    ],
+    "poolCounts": [
+      118,
+      50,
+      27,
+      8,
+      4
+    ],
+    "integrityToken": "2654348b2adf21cc"
+  },
+  "2027-02-16": {
+    "editionNumber": 61,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_lang_indo_euro",
+      "country_europe",
+      "country_letters_le_6",
+      "country_area_under_200k"
+    ],
+    "poolCounts": [
+      196,
+      93,
+      41,
+      12,
+      5
+    ],
+    "integrityToken": "12b0165f90c695f6"
+  },
+  "2027-02-17": {
+    "editionNumber": 62,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_single_word",
+      "cinema_before_2000",
+      "cinema_best_picture",
+      "cinema_runtime_under_125"
+    ],
+    "poolCounts": [
+      211,
+      61,
+      24,
+      7,
+      2
+    ],
+    "integrityToken": "4cf918d162bf65d2"
+  },
+  "2027-02-18": {
+    "editionNumber": 63,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_num_21_to_60",
+      "element_num_even",
+      "element_nonmetal_or_metalloid",
+      "element_not_ends_in_ium"
+    ],
+    "poolCounts": [
+      118,
+      40,
+      20,
+      5,
+      2
+    ],
+    "integrityToken": "10cd420927328b30"
+  },
+  "2027-02-19": {
+    "editionNumber": 64,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_ends_in_a",
+      "country_area_over_500k",
+      "country_letters_le_6",
+      "country_starts_j_to_z"
+    ],
+    "poolCounts": [
+      196,
+      73,
+      25,
+      8,
+      4
+    ],
+    "integrityToken": "03cdde43df618de9"
+  },
+  "2027-02-20": {
+    "editionNumber": 65,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_non_us_director",
+      "cinema_genre_drama_war",
+      "cinema_before_2000",
+      "cinema_runtime_over_135"
+    ],
+    "poolCounts": [
+      211,
+      88,
+      22,
+      12,
+      3
+    ],
+    "integrityToken": "89b08e66d75b59b5"
+  },
+  "2027-02-21": {
+    "editionNumber": 66,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_transition_metal",
+      "element_name_ge_8",
+      "element_discovered_after_1900",
+      "element_num_odd"
+    ],
+    "poolCounts": [
+      118,
+      38,
+      19,
+      7,
+      3
+    ],
+    "integrityToken": "b5a5b3eca8c30908"
+  },
+  "2027-02-22": {
+    "editionNumber": 67,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_asia_europe",
+      "country_pop_over_20m",
+      "country_starts_a_to_i",
+      "country_area_under_500k"
+    ],
+    "poolCounts": [
+      196,
+      93,
+      32,
+      10,
+      4
+    ],
+    "integrityToken": "cef73e039f438946"
+  },
+  "2027-02-23": {
+    "editionNumber": 68,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_2000_or_later",
+      "cinema_set_outside_us",
+      "cinema_franchise",
+      "cinema_genre_anim_comedy"
+    ],
+    "poolCounts": [
+      211,
+      109,
+      54,
+      19,
+      5
+    ],
+    "integrityToken": "f38c41e78d3362d3"
+  },
+  "2027-02-24": {
+    "editionNumber": 69,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_num_le_50",
+      "element_starts_a_to_k",
+      "element_num_odd",
+      "element_state_gas"
+    ],
+    "poolCounts": [
+      118,
+      50,
+      21,
+      11,
+      3
+    ],
+    "integrityToken": "2b559b0015249ff3"
+  },
+  "2027-02-25": {
+    "editionNumber": 70,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_coastal_mainland",
+      "country_starts_j_to_z",
+      "country_africa_oceania",
+      "country_area_under_200k"
+    ],
+    "poolCounts": [
+      196,
+      105,
+      57,
+      17,
+      5
+    ],
+    "integrityToken": "e811e0342a3b5259"
+  },
+  "2027-02-26": {
+    "editionNumber": 71,
+    "domain": "cinema",
+    "constraintIds": [
+      "cinema_any",
+      "cinema_2010_or_later",
+      "cinema_starts_m_to_z",
+      "cinema_genre_drama_war",
+      "cinema_runtime_over_135"
+    ],
+    "poolCounts": [
+      211,
+      56,
+      25,
+      8,
+      2
+    ],
+    "integrityToken": "9c436bed8b4c9e5f"
+  },
+  "2027-02-27": {
+    "editionNumber": 72,
+    "domain": "elements",
+    "constraintIds": [
+      "element_any",
+      "element_num_even",
+      "element_name_le_6",
+      "element_mass_under_100",
+      "element_num_21_to_60"
+    ],
+    "poolCounts": [
+      118,
+      59,
+      19,
+      9,
+      3
+    ],
+    "integrityToken": "1f07b513dbe19ea3"
+  },
+  "2027-02-28": {
+    "editionNumber": 73,
+    "domain": "countries",
+    "constraintIds": [
+      "country_any",
+      "country_lang_indo_euro",
+      "country_pop_over_20m",
+      "country_asia",
+      "country_letters_le_6"
+    ],
+    "poolCounts": [
+      196,
+      93,
+      24,
+      7,
+      3
+    ],
+    "integrityToken": "eb3071c923500d63"
+  }
+}

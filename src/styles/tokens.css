@@ -1,0 +1,48 @@
+@font-face {
+  font-family: 'Departure Mono';
+  src:
+    url('../assets/fonts/DepartureMono-Regular.woff2') format('woff2'),
+    url('../assets/fonts/DepartureMono-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Default Retro Pixel Surfaces (overridden dynamically per domain) */
+  --bg-canvas: #0D1017;
+  --bg-panel: rgba(13, 16, 24, 0.91);
+  --bg-panel-solid: #121621;
+  --bg-elevated: #1B2233;
+  --bg-elevated-hover: #242D42;
+
+  /* Crisp Pixel Borders */
+  --border-pixel: #36415C;
+  --border-strong: #526287;
+
+  /* Text Hierarchy */
+  --text-primary: #F2F0E8;
+  --text-secondary: #A6B0C6;
+  --text-muted: #6E7994;
+
+  /* Active Domain Accent (defaults to Retro Brass) */
+  --cat-accent: #E8B042;
+  --cat-accent-shadow: #946B1B;
+  --cat-accent-ink: #12100B;
+  --cat-accent-tint: rgba(232, 176, 66, 0.16);
+
+  /* Semantic States */
+  --state-correct: #48D678;
+  --state-correct-shadow: #1F783F;
+  --state-correct-tint: rgba(72, 214, 120, 0.16);
+
+  --state-warn: #F0C43C;
+  --state-warn-shadow: #99781A;
+  --state-warn-tint: rgba(240, 196, 60, 0.16);
+
+  --state-wrong: #E85252;
+  --state-wrong-shadow: #8F2525;
+  --state-wrong-tint: rgba(232, 82, 82, 0.18);
+
+  --font-pixel: 'Departure Mono', 'Courier New', monospace;
+}
